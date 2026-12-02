@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared AI use-case portfolio · demo</title>
+<meta name="description" content="Demo of a shared AI use-case portfolio for a multi-country group: common scoring criteria, EU AI Act risk tiers, reuse across business units, maturity by country, KPIs and a pack for the leadership forum.">
+<style>
+:root{--ink:#1c2333;--muted:#5d6577;--line:#e3e6ee;--bg:#f5f6fa;--card:#fff;--blue:#2f5fb3;--blue-l:#e9f0fb;--green:#1f8a5b;--green-l:#e5f4ec;--amber:#b7791f;--amber-l:#fdf3e1;--red:#c0392b;--red-l:#fbe9e7;--grey-l:#eef0f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{background:#18223a;color:#fff;padding:22px 28px 0}
+.hwrap{max-width:1180px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.sub{color:#b9c3d8;font-size:13.5px;margin-top:4px}
+.badge-demo{font-size:12px;background:#2b3a5e;color:#cfd8ea;padding:4px 10px;border-radius:20px}
+nav{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9c3d8;font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:22px 28px 40px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .v{font-size:28px;font-weight:700}
+.kpi .l{color:var(--muted);font-size:13px}
+h2{font-size:17px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#fafbfd}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.p-green{background:var(--green-l);color:var(--green)}.p-amber{background:var(--amber-l);color:var(--amber)}.p-red{background:var(--red-l);color:var(--red)}.p-blue{background:var(--blue-l);color:var(--blue)}.p-grey{background:var(--grey-l);color:var(--muted)}
+.score{font-weight:700}
+.bar{height:6px;background:var(--grey-l);border-radius:4px;overflow:hidden;margin-top:4px;width:80px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.weights{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.weights label{font-size:12.5px;color:var(--muted);display:block}
+.weights input{width:100%}
+.weights b{color:var(--ink)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.small{font-size:12.5px;color:var(--muted)}
+.reuse{border-left:4px solid var(--blue);margin-bottom:12px}
+.reuse h3{margin:0 0 4px;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--grey-l);border-radius:6px;padding:3px 8px;font-size:12.5px}
+.mat{display:flex;gap:4px;margin-top:6px}
+.mat span{width:22px;height:8px;border-radius:3px;background:var(--grey-l)}
+.mat span.f{background:var(--blue)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.alert .pill{flex-shrink:0;margin-top:1px}
+.alert:last-child{border-bottom:0}
+.forum h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 0 6px}
+.forum ol{margin:0;padding-left:20px}
+.forum li{margin-bottom:6px}
+.note{background:var(--blue-l);border-radius:10px;padding:10px 14px;font-size:13px;color:#29426e;margin-bottom:16px}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:12.5px}
+.hide{display:none}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.weights{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div class="brand">
+  <div><h1>Shared AI use-case portfolio</h1>
+  <div class="sub">Aurora Health Group · 6 business units in 5 countries · fictional data</div></div>
+  <span class="badge-demo">Demo · Ferdinando Zanardi</span>
+ </div>
+ <nav id="nav">
+  <button data-t="resumen" class="on">Overview</button>
+  <button data-t="cartera">Portfolio and scoring</button>
+  <button data-t="reuso">Reuse</button>
+  <button data-t="madurez">Maturity by country</button>
+  <button data-t="kpis">KPI tracking</button>
+  <button data-t="foro">Forum pack</button>
+ </nav>
+</div></header>
+
+<main>
+<section id="resumen">
+ <div class="note">Each business unit proposes use cases. Here they are scored against the same criteria, classified by EU AI Act risk tier, checked for what can be built once and reused, and turned into the material for the leadership forum, straight from the data.</div>
+ <div class="grid4" id="kpiRow"></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card"><h2>Recommendation per use case</h2><p class="lead">Based on score, risk and data readiness.</p><div id="recoDist"></div></div>
+  <div class="card"><h2>Alerts this week</h2><p class="lead">What needs a decision or is missing data.</p><div id="alerts"></div></div>
+ </div>
+</section>
+
+<section id="cartera" class="hide">
+ <div class="card">
+  <h2>Portfolio and scoring with common criteria</h2>
+  <p class="lead">Move the weights and the portfolio re-sorts. Recommendations follow fixed rules. High risk goes to AI Governance review, weak data readiness means preparing the data before any pilot, and a KPI off target blocks scaling.</p>
+  <div class="weights" id="weights"></div>
+  <div class="filters">
+   <select id="fBU"><option value="">All business units</option></select>
+   <select id="fRisk"><option value="">All risk tiers</option><option>Minimal</option><option>Limited</option><option>High</option></select>
+   <select id="fReco"><option value="">All recommendations</option><option>Scale</option><option>Fix before scaling</option><option>Pilot</option><option>Prepare the data</option><option>AI Governance review</option><option>Drop</option></select>
+  </div>
+  <div style="overflow-x:auto"><table id="tbl"><thead><tr>
+   <th data-k="name">Use case</th><th data-k="bu">Business unit</th><th data-k="stage">Stage</th><th data-k="score">Score</th><th data-k="risk">EU AI Act risk</th><th data-k="reco">Recommendation</th>
+  </tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="reuso" class="hide">
+ <p class="lead" style="margin-bottom:14px">When several units propose the same thing, it is built once with the most mature unit and adapted for the rest. Each group shows who builds it and how many separate builds are avoided.</p>
+ <div id="reuseList"></div>
+</section>
+
+<section id="madurez" class="hide">
+ <p class="lead" style="margin-bottom:14px">Maturity decides which playbook applies to each unit. It is measured on four levels from data, team, governance and use cases in production.</p>
+ <div class="grid2" id="matGrid"></div>
+</section>
+
+<section id="kpis" class="hide">
+ <div class="card">
+  <h2>KPI tracking for use cases in pilot and production</h2>
+  <p class="lead">Target against actual for the last month, flagging deviations and data that has not arrived.</p>
+  <div style="overflow-x:auto"><table id="kpiTbl"><thead><tr><th>Use case</th><th>Business unit</th><th>KPI</th><th>Target</th><th>Actual</th><th>Status</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="foro" class="hide">
+ <div class="card forum" id="forum"></div>
+</section>
+</main>
+<footer>Demo with fictional data; Aurora Health Group does not exist. Built by Ferdinando Zanardi · <a href="https://github.com/ferdinandozcc/ai-use-case-portfolio">code on GitHub</a></footer>
+
+<script>
+const BUS={
+ "ES-SEG":{name:"Insurance Spain",country:"Spain",mat:{datos:4,equipo:3,gobierno:4,produccion:3}},
+ "ES-HOS":{name:"Hospitals Spain",country:"Spain",mat:{datos:3,equipo:3,gobierno:3,produccion:2}},
+ "PT-SEG":{name:"Insurance Portugal",country:"Portugal",mat:{datos:3,equipo:2,gobierno:3,produccion:1}},
+ "PL-CLI":{name:"Clinics Poland",country:"Poland",mat:{datos:2,equipo:2,gobierno:2,produccion:1}},
+ "CL-SEG":{name:"Insurance Chile",country:"Chile",mat:{datos:3,equipo:3,gobierno:2,produccion:2}},
+ "MX-DEN":{name:"Dental Mexico",country:"Mexico",mat:{datos:1,equipo:1,gobierno:1,produccion:0}}
+};
+// criteria 1-5: valor, viabilidad, reutilizacion, escalabilidad, dato, riesgo (5 = riesgo bajo)
+const UC=[
+ {id:1,name:"Policy questions assistant",bu:"ES-SEG",stage:"Production",grp:"asistente",c:[5,5,4,5,4,4],risk:"Limited",value:420},
+ {id:2,name:"Policy questions assistant",bu:"PT-SEG",stage:"Idea",grp:"asistente",c:[4,4,5,4,3,4],risk:"Limited",value:140},
+ {id:3,name:"Policy questions assistant",bu:"CL-SEG",stage:"Assessment",grp:"asistente",c:[4,4,5,4,3,4],risk:"Limited",value:190},
+ {id:4,name:"Clinical report summaries",bu:"ES-HOS",stage:"Pilot",grp:"resumen",c:[5,4,4,4,4,3],risk:"Limited",value:360},
+ {id:5,name:"Clinical report summaries",bu:"PL-CLI",stage:"Idea",grp:"resumen",c:[4,3,5,3,2,3],risk:"Limited",value:120},
+ {id:6,name:"Automated claims triage",bu:"ES-SEG",stage:"Pilot",grp:"siniestros",c:[5,4,4,4,4,3],risk:"Limited",value:510},
+ {id:7,name:"Automated claims triage",bu:"CL-SEG",stage:"Idea",grp:"siniestros",c:[4,3,5,4,2,3],risk:"Limited",value:230},
+ {id:8,name:"Underwriting risk scoring",bu:"ES-SEG",stage:"Assessment",grp:"",c:[5,3,2,4,4,1],risk:"High",value:640},
+ {id:9,name:"A&E patient prioritisation",bu:"ES-HOS",stage:"Idea",grp:"",c:[5,2,2,3,3,1],risk:"High",value:480},
+ {id:10,name:"Reimbursement fraud detection",bu:"PT-SEG",stage:"Assessment",grp:"fraude",c:[4,3,4,4,3,2],risk:"High",value:300},
+ {id:11,name:"Reimbursement fraud detection",bu:"CL-SEG",stage:"Idea",grp:"fraude",c:[4,3,4,4,2,2],risk:"High",value:210},
+ {id:12,name:"Customer letter drafting",bu:"PT-SEG",stage:"Pilot",grp:"cartas",c:[3,5,4,5,4,5],risk:"Minimal",value:90},
+ {id:13,name:"Customer letter drafting",bu:"MX-DEN",stage:"Idea",grp:"cartas",c:[3,4,4,4,1,5],risk:"Minimal",value:40},
+ {id:14,name:"WhatsApp appointment reminders",bu:"MX-DEN",stage:"Assessment",grp:"",c:[3,4,3,4,2,5],risk:"Minimal",value:60},
+ {id:15,name:"Appointment demand forecasting",bu:"PL-CLI",stage:"Assessment",grp:"",c:[3,3,3,3,2,5],risk:"Minimal",value:85},
+ {id:16,name:"Internal protocol search (RAG)",bu:"ES-HOS",stage:"Production",grp:"rag",c:[4,5,5,5,4,4],risk:"Limited",value:150},
+ {id:17,name:"Internal protocol search (RAG)",bu:"PL-CLI",stage:"Idea",grp:"rag",c:[3,4,5,4,3,4],risk:"Limited",value:70},
+ {id:18,name:"Survey sentiment analysis",bu:"CL-SEG",stage:"Idea",grp:"",c:[2,4,2,3,3,5],risk:"Minimal",value:25}
+];
+const CRIT=["Value","Feasibility","Reuse","Scalability","Data","Risk"];
+let W=[30,20,15,10,15,10];
+const KPIS=[
+ {uc:1,kpi:"Queries resolved without an agent",target:"45%",actual:"48%",st:"ok",owner:"Insurance Spain"},
+ {uc:4,kpi:"Minutes per report",target:"6 min",actual:"9 min",st:"dev",owner:"Hospitals Spain"},
+ {uc:6,kpi:"Claims triaged automatically",target:"60%",actual:"52%",st:"dev",owner:"Insurance Spain"},
+ {uc:12,kpi:"Letters sent without human edits",target:"80%",actual:null,st:"miss",owner:"Insurance Portugal"},
+ {uc:16,kpi:"Searches with a useful answer",target:"85%",actual:"88%",st:"ok",owner:"Hospitals Spain"},
+ {uc:1,kpi:"Answers escalated for risk",target:"< 3%",actual:"2.1%",st:"ok",owner:"Insurance Spain"},
+ {uc:6,kpi:"Cost per triaged claim",target:"€1.20",actual:null,st:"miss",owner:"Insurance Spain"}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("en-GB");const dec=n=>n.toFixed(2);
+function score(u){let s=0,t=0;u.c.forEach((v,i)=>{s+=v*W[i];t+=W[i]});return t?s/t:0}
+function hasDev(u){return KPIS.some(k=>k.uc===u.id&&k.st==="dev")}
+function reco(u){const sc=score(u);
+ if(u.risk==="High")return "AI Governance review";
+ if(u.c[4]<=2)return "Prepare the data";
+ if(sc>=4.2&&(u.stage==="Pilot"||u.stage==="Production"))return hasDev(u)?"Fix before scaling":"Scale";
+ if(sc>=3.4)return "Pilot";
+ return "Drop";}
+const RCLS={"Scale":"p-green","Fix before scaling":"p-amber","Pilot":"p-blue","Prepare the data":"p-amber","AI Governance review":"p-red","Drop":"p-grey"};
+const RISKCLS={"Minimal":"p-green","Limited":"p-amber","High":"p-red"};
+function matLevel(b){const m=BUS[b].mat;const avg=(m.datos+m.equipo+m.gobierno+m.produccion)/4;return avg>=3.25?4:avg>=2.5?3:avg>=1.5?2:1}
+const PLAY={4:"Scale and lead. Build for the group and share with other units",3:"Adopt and adapt. Reuse what is proven and pilot your own cases",2:"Build the base. Data, team and governance before piloting",1:"Start safe. Minimal-risk use cases and team training"};
+const MATNAME={4:"Advanced",3:"Developing",2:"Early",1:"Exploring"};
+
+function renderResumen(){
+ const pil=UC.filter(u=>u.stage==="Pilot").length, prod=UC.filter(u=>u.stage==="Production").length;
+ const hi=UC.filter(u=>u.risk==="High").length;
+ const groups=[...new Set(UC.filter(u=>u.grp).map(u=>u.grp))].length;
+ const missing=KPIS.filter(k=>k.st==="miss").length;
+ $("#kpiRow").innerHTML=[
+  [UC.length,"use cases proposed by 6 business units"],
+  [`${pil} · ${prod}`,"in pilot · in production"],
+  [groups,"groups that can be built once and reused"],
+  [hi,"high-risk use cases that need AI Governance review"]
+ ].map(([v,l])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+ const counts={};UC.forEach(u=>{const r=reco(u);counts[r]=(counts[r]||0)+1});
+ $("#recoDist").innerHTML=Object.keys(RCLS).map(r=>{const n=counts[r]||0;return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span class="pill ${RCLS[r]}" style="width:190px;text-align:center">${r}</span><div style="flex:1;height:10px;background:var(--grey-l);border-radius:5px"><div style="width:${n/UC.length*100}%;height:100%;background:var(--blue);border-radius:5px"></div></div><b>${n}</b></div>`}).join("");
+ const al=[];
+ KPIS.filter(k=>k.st==="dev").forEach(k=>al.push(["p-amber","Deviation",`${UC.find(u=>u.id===k.uc).name} (${BUS[UC.find(u=>u.id===k.uc).bu].name}) · ${k.kpi} at ${k.actual} against ${k.target}`]));
+ KPIS.filter(k=>k.st==="miss").forEach(k=>al.push(["p-red","Missing data",`${k.owner} has not sent "${k.kpi}"`]));
+ UC.filter(u=>u.risk==="High"&&u.stage!=="Idea").forEach(u=>al.push(["p-red","Governance",`${u.name} (${BUS[u.bu].name}) in ${u.stage.toLowerCase()} without AI Governance review`]));
+ $("#alerts").innerHTML=al.map(([c,t,x])=>`<div class="alert"><span class="pill ${c}">${t}</span><span>${x}</span></div>`).join("");
+}
+let sortK="score",sortD=-1;
+function renderCartera(){
+ const fb=$("#fBU").value,fr=$("#fRisk").value,fc=$("#fReco").value;
+ let rows=UC.map(u=>({...u,score:score(u),reco:reco(u),buName:BUS[u.bu].name})).filter(u=>(!fb||u.bu===fb)&&(!fr||u.risk===fr)&&(!fc||u.reco===fc));
+ rows.sort((a,b)=>{const x=sortK==="bu"?a.buName:a[sortK],y=sortK==="bu"?b.buName:b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+ $("#tbl tbody").innerHTML=rows.map(u=>`<tr><td><b>${u.name}</b><div class="small">${CRIT.map((c,i)=>c+" "+u.c[i]).join(" · ")}</div></td><td>${u.buName}<div class="small">${BUS[u.bu].country}</div></td><td>${u.stage}</td><td><span class="score">${dec(u.score)}</span><div class="bar"><i style="width:${u.score/5*100}%"></i></div></td><td><span class="pill ${RISKCLS[u.risk]}">${u.risk}</span></td><td><span class="pill ${RCLS[u.reco]}">${u.reco}</span></td></tr>`).join("");
+}
+function renderWeights(){
+ $("#weights").innerHTML=CRIT.map((c,i)=>`<div><label>${c} <b id="wv${i}">${W[i]}</b></label><input type="range" min="0" max="40" value="${W[i]}" data-i="${i}"></div>`).join("");
+ document.querySelectorAll("#weights input").forEach(el=>el.addEventListener("input",e=>{W[+e.target.dataset.i]=+e.target.value;$("#wv"+e.target.dataset.i).textContent=e.target.value;renderCartera();renderResumen();renderForo();}));
+}
+function renderReuso(){
+ const groups={};UC.filter(u=>u.grp).forEach(u=>{(groups[u.grp]=groups[u.grp]||[]).push(u)});
+ $("#reuseList").innerHTML=Object.values(groups).sort((a,b)=>b.length-a.length).map(g=>{
+  const lead=[...g].sort((a,b)=>matLevel(b.bu)-matLevel(a.bu)||(b.stage==="Production")-(a.stage==="Production"))[0];
+  const n=g.length-1;
+  return `<div class="card reuse"><h3>${g[0].name}</h3><div class="small">Proposed by ${g.length} units · ${g[0].risk.toLowerCase()} risk</div>
+  <div class="chips">${g.map(u=>`<span class="chip">${BUS[u.bu].name} · ${u.stage}</span>`).join("")}</div>
+  <div>Build with <b>${BUS[lead.bu].name}</b> (${MATNAME[matLevel(lead.bu)].toLowerCase()} maturity, ${lead.stage.toLowerCase()}) and adapt for the rest${g[0].risk==="High"?", always after AI Governance review":""}. Avoids <b>${n} separate ${n===1?"build":"builds"}</b>.</div></div>`}).join("");
+}
+function renderMadurez(){
+ $("#matGrid").innerHTML=Object.keys(BUS).map(b=>{const m=BUS[b].mat,l=matLevel(b);const n=UC.filter(u=>u.bu===b).length;
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${BUS[b].name}</h2><span class="pill ${l>=4?"p-green":l===3?"p-blue":l===2?"p-amber":"p-grey"}">${MATNAME[l]}</span></div>
+ <div class="small">${BUS[b].country} · ${n} use cases proposed</div>
+ <div class="mat">${[1,2,3,4].map(i=>`<span class="${i<=l?"f":""}"></span>`).join("")}</div>
+ <table style="margin:10px 0 8px"><tr><td>Data</td><td>${m.datos}/4</td><td>Team</td><td>${m.equipo}/4</td></tr><tr><td>Governance</td><td>${m.gobierno}/4</td><td>In production</td><td>${m.produccion}/4</td></tr></table>
+ <div><b>Playbook.</b> ${PLAY[l]}.</div></div>`}).join("");
+}
+function renderKpis(){
+ $("#kpiTbl tbody").innerHTML=KPIS.map(k=>{const u=UC.find(x=>x.id===k.uc);const st=k.st==="ok"?'<span class="pill p-green">On target</span>':k.st==="dev"?'<span class="pill p-amber">Deviation</span>':'<span class="pill p-red">Missing data</span>';
+ return `<tr><td>${u.name}</td><td>${BUS[u.bu].name}</td><td>${k.kpi}</td><td>${k.target}</td><td>${k.actual??"—"}</td><td>${st}</td><td>${k.owner}</td></tr>`}).join("");
+}
+function renderForo(){
+ const toScale=UC.filter(u=>reco(u)==="Scale");
+ const gov=UC.filter(u=>u.risk==="High");
+ const groups={};UC.filter(u=>u.grp).forEach(u=>{(groups[u.grp]=groups[u.grp]||[]).push(u)});
+ const reuseDec=Object.values(groups).filter(g=>g.length>=3);
+ const dev=KPIS.filter(k=>k.st!=="ok");
+ const adj=UC.filter(u=>reco(u)==="Fix before scaling");
+ $("#forum").innerHTML=`<h2>Pack for the AI experts forum</h2><p class="lead">Generated from the portfolio data, with no figures that are not in it.</p>
+ <h3>Agenda (60 minutes)</h3><ol><li>Portfolio status and alerts (10 min)</li><li>Scaling decisions (15 min)</li><li>High-risk use cases with AI Governance (15 min)</li><li>Reuse across units (10 min)</li><li>Agreements and owners (10 min)</li></ol>
+ <h3>Decisions requested from the forum</h3><ol>${toScale.map(u=>`<li>Scale <b>${u.name}</b> in ${BUS[u.bu].name} (score ${dec(score(u))}).</li>`).join("")}${adj.map(u=>`<li>Keep <b>${u.name}</b> in pilot in ${BUS[u.bu].name} until its KPI deviation is fixed.</li>`).join("")}${reuseDec.map(g=>`<li>Build <b>${g[0].name}</b> once for ${g.length} units.</li>`).join("")}</ol>
+ <h3>For AI Governance review</h3><ol>${gov.map(u=>`<li><b>${u.name}</b> (${BUS[u.bu].name}), high risk under the EU AI Act. Needs an impact assessment and human oversight before any pilot.</li>`).join("")}</ol>
+ <h3>KPI tracking</h3><ol>${dev.map(k=>{const u=UC.find(x=>x.id===k.uc);return `<li>${u.name} · ${k.kpi}. ${k.st==="dev"?`Deviation, ${k.actual} against ${k.target}.`:`Data missing from ${k.owner}.`}</li>`}).join("")}</ol>
+ <h3>Agreements from the last session</h3><ol><li>Insurance Portugal sends the letters KPI. <span class="pill p-red">Overdue</span></li><li>Hospitals Spain shares the protocol search playbook with Clinics Poland. <span class="pill p-green">Done</span></li><li>Dental Mexico completes its data diagnosis. <span class="pill p-amber">In progress</span></li></ol>`;
+}
+function init(){
+ Object.keys(BUS).forEach(b=>$("#fBU").insertAdjacentHTML("beforeend",`<option value="${b}">${BUS[b].name}</option>`));
+ ["#fBU","#fRisk","#fReco"].forEach(s=>$(s).addEventListener("change",renderCartera));
+ document.querySelectorAll("#tbl th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;renderCartera()}));
+ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));$("#"+b.dataset.t).classList.remove("hide")}));
+ renderWeights();renderResumen();renderCartera();renderReuso();renderMadurez();renderKpis();renderForo();
+ const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};go();window.addEventListener("hashchange",go);
+}
+init();
+</script>
+</body>
+</html>
