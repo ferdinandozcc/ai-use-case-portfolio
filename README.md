@@ -1,4 +1,4 @@
-![Shared AI use-case portfolio](docs/hero-en.png)
+<a href="https://ferdinandozcc.github.io/ai-use-case-portfolio/"><img src="docs/header.gif" alt="A short tour of the portfolio: scoring, reuse across countries, maturity by country and the forum pack" width="100%"></a>
 
 # Shared AI use-case portfolio
 
