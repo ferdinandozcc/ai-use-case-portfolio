@@ -17,7 +17,7 @@ When a group with several business units and countries wants one AI strategy, fi
 
 ## How it is built
 
-One HTML page with plain JavaScript, no dependencies or server, published with GitHub Pages from the `docs` folder. The data lives inside the file so anyone can read it and change it.
+One HTML page with plain JavaScript, no dependencies or server, published with GitHub Pages from the `docs` folder. The data lives inside the file so anyone can read it and change it. CI runs `python tools/check_page.py`, which fails if a file the page points at is missing, if the link preview is missing, if an inline script doesn't parse or if the page stops saying its data is fictional.
 
 ## Note
 
